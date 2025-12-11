@@ -48,152 +48,6 @@
 # print(res)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # hashmap:
 # it is data structure where elements are stored in key value pair 
 # hashmap={"meghana":"23n31a04a6","pranavi":"23n31a0496","priyanka":"23n31a0493"}
@@ -534,30 +388,95 @@
 
 # insertion at end:
 
+# class Node:
+#     def __init__(self, data):
+#         self.data = data
+#         self.next = None
+# class LinkedList:
+#     def __init__(self):                 
+#         self.head = None
+#     def InsertionAtEnd(self, data):
+#         new_node = Node(data)
+#         if self.head == None:           
+#             self.head = new_node
+#             return
+#         temp = self.head
+#         while temp.next:
+#             temp = temp.next
+#         temp.next = new_node
+#     def display(self):
+#         temp = self.head
+#         while temp:
+#             print(temp.data, end=" -> ")
+#             temp = temp.next
+#         print("None")
+# ll = LinkedList()
+# ll.InsertionAtEnd(10)
+# ll.InsertionAtEnd(20)
+# ll.InsertionAtEnd(30)
+# ll.display()
+
+
+#insertion at position
 class Node:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
-class LinkedList:
-    def __init__(self):                 
-        self.head = None
-    def InsertionAtEnd(self, data):
-        new_node = Node(data)
-        if self.head == None:           
-            self.head = new_node
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+class linkedlist:
+    def __init__(self):
+        self.head=None
+    def insertAtPosition(self,data,position):
+        new_node=Node(data)
+        if position==0:
+            new_node.next=self.head
+            self.head=new_node
             return
-        temp = self.head
-        while temp.next:
-            temp = temp.next
-        temp.next = new_node
+        temp=self.head
+        for i in range(position-1):
+            if temp is None:
+                print("position out of bounds")
+                return
+            temp=temp.next
+        new_node.next=temp.next
+        temp.next=new_node
     def display(self):
-        temp = self.head
-        while temp:
-            print(temp.data, end=" -> ")
-            temp = temp.next
-        print("None")
-ll = LinkedList()
-ll.InsertionAtEnd(10)
-ll.InsertionAtEnd(20)
-ll.InsertionAtEnd(30)
-ll.display()
+        temp=self.head
+        while temp!=None:
+            print(temp.data,end=">>")
+            temp=temp.next
+list1=linkedlist()
+list1.insertAtPosition(10,0)
+list1.insertAtPosition(20,1)
+list1.insertAtPosition(30,2)
+list1.display()
+
+#Deletion at head:
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+class linkedlist:
+    def __init__(self):
+        self.head=None
+    def insertAtHead(self,data):
+        new_node=Node(data)
+        new_node.next=self.head
+        self.head=new_node
+    def deleteAtHead(self):
+        if self.head==None:
+            print("linked list is empty")
+            return
+        self.head=self.head.next
+    def display(self):
+        if self.head==None:
+            print("linked list is empty")
+            return
+        temp=self.head
+        while temp!=None:
+            print(temp.data,end=">>")
+            temp=temp.next
+list1=linkedlist()
+list1.insertAtHead(20)  
+list1.display()
+list1.deleteAtHead()
+list1.display()
