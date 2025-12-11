@@ -112,12 +112,12 @@
 #     print(count)
 # fact(4)
  
-# #factorial using return type
-# def fact(n):
-#     count=1
-#     for i in range(1,n+1):
-#         count=count*i
-#     return count
-# n=int(input("enter a number: "))
-# print(fact(n))
+#factorial using return type
+def fact(n):
+    count=1
+    for i in range(1,n+1):
+        count=count*i
+    return count
+n=int(input("enter a number: "))
+print(fact(n))
 
